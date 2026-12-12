@@ -163,9 +163,7 @@ def dtype_from_uop(op:Ops, src:tuple[UOp,...], arg:Any) -> DType:
     case Ops.WMMA:
       # WMMA output dtype is the accumulator dtype (src[2])
       return src[2].dtype
-    case Ops.GETADDR:
-      return dtypes.uint64
-    case Ops.THREEFRY:
+    case Ops.GETADDR | Ops.THREEFRY:
       return dtypes.uint64
     case Ops.FDIV:
       return least_upper_float(promo_dtype(src))
